@@ -1,0 +1,24 @@
+{
+  "Id": "e556d050836a408cbec484d76ba2e0c5",
+  "Slug": "sample-album",
+  "Title": "サンプルアルバム",
+  "Date": "2026-12-24",
+  "Description": "写真のサンプルです。",
+  "Photos": [
+    {
+      "File": "assets/images/photo1.jpg",
+      "Caption": "写真1",
+      "Alt": "サンプル写真1"
+    },
+    {
+      "File": "assets/images/photo2.jpg",
+      "Caption": "写真2",
+      "Alt": "サンプル写真2"
+    },
+    {
+      "File": "assets/images/photo3.jpg",
+      "Caption": "写真3",
+      "Alt": "サンプル写真3"
+    }
+  ]
+}
