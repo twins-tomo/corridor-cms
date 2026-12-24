@@ -1,0 +1,28 @@
+body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; margin: 0; color: #222; line-height: 1.7; }
+.site-header { background: #2f4f4f; color: #fff; padding: 12px 20px; }
+.site-title a { color: #fff; text-decoration: none; font-size: 22px; font-weight: bold; }
+.site-menu { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 0; padding: 0; }
+.site-menu a { color: #dff0f0; text-decoration: none; }
+.site-menu a.current { text-decoration: underline; }
+.content { max-width: 860px; margin: 0 auto; padding: 20px; }
+.content img { max-width: 100%; height: auto; }
+.breadcrumb { max-width: 860px; margin: 8px auto 0; padding: 0 20px; font-size: 13px; color: #666; }
+.site-footer { background: #eee; padding: 16px 20px; text-align: center; color: #666; }
+.news-list { list-style: none; padding: 0; }
+.news-list li { border-bottom: 1px solid #ddd; padding: 10px 0; display: flex; gap: 12px; }
+.news-list .news-thumb { width: 120px; height: auto; }
+.news-date { color: #666; font-size: 13px; }
+.button-link { display: inline-block; background: #2f4f4f; color: #fff; padding: 10px 22px; border-radius: 6px; text-decoration: none; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #bbb; padding: 6px 10px; }
+.table-wrap { overflow-x: auto; }
+.album-grid { display: grid; gap: 10px; }
+.album-grid figure { margin: 0; }
+.album-grid img { width: 100%; height: auto; display: block; }
+.file-list { list-style: none; padding: 0; }
+.file-list li { border-bottom: 1px solid #ddd; padding: 8px 0; }
+.pagination { display: flex; gap: 10px; margin: 16px 0; }
+@media (max-width: 640px) {
+  .site-menu { flex-direction: column; gap: 4px; }
+  .news-list li { flex-direction: column; }
+}
