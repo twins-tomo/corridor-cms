@@ -1,0 +1,26 @@
+{
+  "Name": "サンプルサイト",
+  "SiteTitle": "サンプルサイト",
+  "BaseUrl": "https://example.com/",
+  "DefaultTemplate": "standard",
+  "CssFiles": [
+    "assets/css/style.css"
+  ],
+  "AnalyticsTag": "",
+  "SearchConsoleTag": "",
+  "Favicon": "",
+  "NewsPerPage": 2,
+  "TopNewsCount": 3,
+  "RssCount": 20,
+  "NewsListTemplate": "",
+  "NewsItemTemplate": "",
+  "AlbumColumns": 3,
+  "ImageMaxWidth": 1600,
+  "ThumbWidth": 480,
+  "UploadProgram": "",
+  "UploadArgs": "",
+  "WinScpPath": "",
+  "WinScpSession": "",
+  "RemotePath": "",
+  "DeleteSync": false
+}
