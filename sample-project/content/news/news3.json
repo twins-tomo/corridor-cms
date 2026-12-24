@@ -1,0 +1,31 @@
+{
+  "Id": "39d67c8e7692456385ca919734bb04cc",
+  "Slug": "news-3",
+  "Title": "写真を追加しました",
+  "Date": "2026-12-24",
+  "Category": "活動報告",
+  "Tags": [
+    "サンプル"
+  ],
+  "Thumbnail": "assets/images/photo1.jpg",
+  "Summary": "写真を追加しました。",
+  "Draft": false,
+  "RawHtml": "",
+  "Blocks": [
+    {
+      "Type": "paragraph",
+      "Text": "写真を追加しました。本文のサンプルです。",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [],
+      "HeaderRow": false,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    }
+  ]
+}

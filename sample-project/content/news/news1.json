@@ -1,0 +1,31 @@
+{
+  "Id": "b171b712d19746bdb5415bb7720fb51a",
+  "Slug": "news-1",
+  "Title": "サイトを開設しました",
+  "Date": "2026-12-20",
+  "Category": "お知らせ",
+  "Tags": [
+    "サンプル"
+  ],
+  "Thumbnail": "",
+  "Summary": "サイトを開設しました。",
+  "Draft": false,
+  "RawHtml": "",
+  "Blocks": [
+    {
+      "Type": "paragraph",
+      "Text": "サイトを開設しました。本文のサンプルです。",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [],
+      "HeaderRow": false,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    }
+  ]
+}

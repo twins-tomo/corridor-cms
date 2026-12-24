@@ -1,0 +1,31 @@
+{
+  "Id": "1afa0b4e2dd248c7bc381ff58a79ec09",
+  "Slug": "news-2",
+  "Title": "年末年始のお知らせ",
+  "Date": "2026-12-22",
+  "Category": "お知らせ",
+  "Tags": [
+    "サンプル"
+  ],
+  "Thumbnail": "",
+  "Summary": "年末年始のお知らせ。",
+  "Draft": false,
+  "RawHtml": "",
+  "Blocks": [
+    {
+      "Type": "paragraph",
+      "Text": "年末年始のお知らせ。本文のサンプルです。",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [],
+      "HeaderRow": false,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    }
+  ]
+}
