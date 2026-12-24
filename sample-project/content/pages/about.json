@@ -1,0 +1,71 @@
+{
+  "Id": "efc37b6927cd480984ac707634dce214",
+  "Slug": "about",
+  "Title": "このサイトについて",
+  "Description": "サイトの紹介ページです。",
+  "Template": "standard",
+  "Draft": false,
+  "InMenu": true,
+  "MenuOrder": 1,
+  "RawHtml": "",
+  "Blocks": [
+    {
+      "Type": "paragraph",
+      "Text": "紹介文です。ファイル配布の例も置いています。",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [],
+      "HeaderRow": false,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    },
+    {
+      "Type": "table",
+      "Text": "",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [
+        [
+          "項目",
+          "内容"
+        ],
+        [
+          "形式",
+          "静的HTML"
+        ],
+        [
+          "編集",
+          "3方式切り替え"
+        ]
+      ],
+      "HeaderRow": true,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    },
+    {
+      "Type": "files",
+      "Text": "",
+      "Level": 2,
+      "Items": [],
+      "Src": "",
+      "Alt": "",
+      "Caption": "",
+      "Href": "",
+      "Rows": [],
+      "HeaderRow": false,
+      "Ordered": false,
+      "RefId": "",
+      "Count": 5
+    }
+  ]
+}
