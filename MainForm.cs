@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace CorridorCms
 {
-    internal class MainForm : Form
+    internal class MainForm : AppForm
     {
         private Project project;
         private PageItem currentPage;
@@ -75,7 +75,14 @@ namespace CorridorCms
 
         private void BuildUi()
         {
-            MenuStrip mainMenu = new MenuStrip { Dock = DockStyle.Top };
+            MenuStrip mainMenu = new MenuStrip
+            {
+                Dock = DockStyle.Top, AutoSize = true, CanOverflow = false,
+                LayoutStyle = ToolStripLayoutStyle.Flow
+            };
+            FlowLayoutSettings menuFlow =
+                mainMenu.LayoutSettings as FlowLayoutSettings;
+            if (menuFlow != null) menuFlow.WrapContents = true;
             mainMenu.Items.Add(BuildFileMenu());
             mainMenu.Items.Add(BuildEditMenu());
             mainMenu.Items.Add(BuildGenerateMenu());

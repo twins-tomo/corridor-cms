@@ -17,14 +17,14 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("Corridor CMS")]
 [assembly: AssemblyCompany("Win-tools")]
 [assembly: AssemblyDescription("Static-site CMS for Windows. Generates plain HTML that can be uploaded by syncing a folder.")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.3.0")]
+[assembly: AssemblyFileVersion("0.1.3.0")]
 
 namespace CorridorCms
 {
     internal static class Program
     {
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.3";
         private static System.Threading.Mutex singleInstanceMutex;
 
         [STAThread]
@@ -51,6 +51,36 @@ namespace CorridorCms
                     "\n\n詳細は corridor-cms.log を確認してください。",
                     "Corridor CMS", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+    }
+
+    internal static class AppIcon
+    {
+        private static System.Drawing.Icon cachedIcon;
+        public static System.Drawing.Icon Get()
+        {
+            if (cachedIcon != null) return cachedIcon;
+            try
+            {
+                string iconPath = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory, "CorridorCMS.ico");
+                if (File.Exists(iconPath))
+                    cachedIcon = new System.Drawing.Icon(iconPath);
+                else
+                    cachedIcon = System.Drawing.Icon.ExtractAssociatedIcon(
+                        Application.ExecutablePath);
+            }
+            catch { cachedIcon = null; }
+            return cachedIcon;
+        }
+    }
+
+    internal class AppForm : Form
+    {
+        protected AppForm()
+        {
+            System.Drawing.Icon appIcon = AppIcon.Get();
+            if (appIcon != null) Icon = appIcon;
         }
     }
 

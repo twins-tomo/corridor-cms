@@ -13,7 +13,7 @@ namespace CorridorCms
     {
         public static string Show(string titleText, string promptText, string defaultText)
         {
-            using (Form dialogForm = new Form
+            using (AppForm dialogForm = new AppForm
             {
                 Text = titleText, Width = 420, Height = 160,
                 StartPosition = FormStartPosition.CenterParent,
@@ -45,7 +45,7 @@ namespace CorridorCms
         }
     }
 
-    internal class TextReportForm : Form
+    internal class TextReportForm : AppForm
     {
         private TextReportForm(string titleText, string reportText)
         {
@@ -73,7 +73,7 @@ namespace CorridorCms
         }
     }
 
-    internal class SettingsForm : Form
+    internal class SettingsForm : AppForm
     {
         private readonly Project project;
         private readonly Dictionary<string, TextBox> textBoxes = new Dictionary<string, TextBox>();
@@ -195,7 +195,7 @@ namespace CorridorCms
         }
     }
 
-    internal class ImportForm : Form
+    internal class ImportForm : AppForm
     {
         public List<ImportCandidate> Candidates { get; private set; }
         private DataGridView candidateGrid;
@@ -272,7 +272,7 @@ namespace CorridorCms
         }
     }
 
-    internal class UrlImportForm : Form
+    internal class UrlImportForm : AppForm
     {
         public List<ImportCandidate> Candidates { get; private set; }
         private readonly Project project;
@@ -392,7 +392,7 @@ namespace CorridorCms
         }
     }
 
-    internal class HistoryForm : Form
+    internal class HistoryForm : AppForm
     {
         private readonly Project project;
         private readonly MainForm mainForm;
@@ -517,7 +517,7 @@ namespace CorridorCms
         }
     }
 
-    internal class AlbumForm : Form
+    internal class AlbumForm : AppForm
     {
         private readonly Project project;
         private readonly AlbumItem album;
@@ -684,7 +684,7 @@ namespace CorridorCms
         }
     }
 
-    internal class FilesForm : Form
+    internal class FilesForm : AppForm
     {
         private readonly Project project;
         private DataGridView fileGrid;
