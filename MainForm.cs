@@ -49,12 +49,15 @@ namespace CorridorCms
         private WebView2 wysiwygView;
         private bool previewReadyFlag;
         private bool wysiwygReadyFlag;
+        private string webViewErrorText;
 #endif
 
         public MainForm(string[] args)
         {
             Text = "Corridor CMS";
             Width = 1280; Height = 800;
+            MinimumSize = new Size(960, 600);
+            AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterScreen;
             BuildUi();
             string startProjectDir = args != null && args.Length > 0 ? args[0] : null;
@@ -72,7 +75,7 @@ namespace CorridorCms
 
         private void BuildUi()
         {
-            MenuStrip mainMenu = new MenuStrip();
+            MenuStrip mainMenu = new MenuStrip { Dock = DockStyle.Top };
             mainMenu.Items.Add(BuildFileMenu());
             mainMenu.Items.Add(BuildEditMenu());
             mainMenu.Items.Add(BuildGenerateMenu());
@@ -85,7 +88,6 @@ namespace CorridorCms
             settingsMenu.Click += delegate { ShowSettings(); };
             mainMenu.Items.Add(settingsMenu);
             MainMenuStrip = mainMenu;
-            Controls.Add(mainMenu);
 
             SplitContainer outerSplit = new SplitContainer
             {
@@ -96,7 +98,8 @@ namespace CorridorCms
             Panel leftPanel = new Panel { Dock = DockStyle.Fill };
             FlowLayoutPanel leftButtons = new FlowLayoutPanel
             {
-                Dock = DockStyle.Top, Height = 64, WrapContents = true
+                Dock = DockStyle.Top, Height = 76, WrapContents = true,
+                Padding = new Padding(2)
             };
             leftButtons.Controls.Add(MakeButton("ページ追加", delegate { AddPage(); }));
             leftButtons.Controls.Add(MakeButton("ニュース追加", delegate { AddNews(); }));
@@ -110,7 +113,7 @@ namespace CorridorCms
             SplitContainer rightSplit = new SplitContainer
             {
                 Dock = DockStyle.Fill, Orientation = Orientation.Horizontal,
-                SplitterDistance = 110
+                SplitterDistance = 132, Panel1MinSize = 112
             };
             rightSplit.Panel1.Controls.Add(BuildPropertiesPanel());
             rightSplit.Panel2.Controls.Add(BuildEditorTabs());
@@ -123,7 +126,7 @@ namespace CorridorCms
                 BorderStyle = BorderStyle.FixedSingle
             };
             Controls.Add(statusLabel);
-            mainMenu.BringToFront();
+            Controls.Add(mainMenu);
         }
 
         private Button MakeButton(string buttonText, EventHandler clickHandler)
@@ -217,6 +220,8 @@ namespace CorridorCms
             layoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
             layoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
             layoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15));
+            layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 62));
+            layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
             titleBox = new TextBox { Dock = DockStyle.Fill };
             slugBox = new TextBox { Dock = DockStyle.Fill };
             descriptionBox = new TextBox { Dock = DockStyle.Fill };
@@ -226,7 +231,10 @@ namespace CorridorCms
             layoutTable.Controls.Add(LabeledControl("タイトル", titleBox), 0, 0);
             layoutTable.Controls.Add(LabeledControl("URL名 (slug)", slugBox), 1, 0);
             layoutTable.Controls.Add(LabeledControl("テンプレート", templateCombo), 2, 0);
-            FlowLayoutPanel checkPanel = new FlowLayoutPanel { Dock = DockStyle.Fill };
+            FlowLayoutPanel checkPanel = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill, WrapContents = true, Padding = new Padding(2)
+            };
             checkPanel.Controls.Add(draftCheck);
             checkPanel.Controls.Add(menuCheck);
             checkPanel.Controls.Add(MakeButton("保存", delegate { SaveCurrent(); }));
@@ -347,7 +355,8 @@ namespace CorridorCms
             previewPanel = new Panel { Dock = DockStyle.Fill };
             FlowLayoutPanel previewBar = new FlowLayoutPanel
             {
-                Dock = DockStyle.Top, Height = 36, WrapContents = false
+                Dock = DockStyle.Top, Height = 42, WrapContents = false,
+                Padding = new Padding(2)
             };
             widthCombo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 150 };
             widthCombo.Items.AddRange(new object[]
@@ -1103,10 +1112,16 @@ namespace CorridorCms
                 string previewPath = WritePreviewFile(false);
 #if WEBVIEW2
                 EnsurePreviewView();
-                if (previewView != null && previewReadyFlag)
+                if (previewView != null)
                 {
-                    ApplyPreviewWidth();
-                    previewView.CoreWebView2.Navigate(new Uri(previewPath).AbsoluteUri);
+                    // Initialization is asynchronous. EnsurePreviewView calls
+                    // RefreshPreview again once ready, so do not replace the
+                    // initializing control with the fallback note here.
+                    if (previewReadyFlag)
+                    {
+                        ApplyPreviewWidth();
+                        previewView.CoreWebView2.Navigate(new Uri(previewPath).AbsoluteUri);
+                    }
                     return;
                 }
 #endif
@@ -1125,6 +1140,7 @@ namespace CorridorCms
             {
                 Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter,
                 Text = "WebView2が使えないため、アプリ内プレビューは表示できません。\n"
+                    + (string.IsNullOrEmpty(webViewErrorText) ? "" : "理由: " + webViewErrorText + "\n")
                     + "「ブラウザで開く」ボタンで既定のブラウザに表示します。\n" + previewPath
             };
             previewHostPanel.Controls.Add(noteLabel);
@@ -1192,8 +1208,11 @@ namespace CorridorCms
             }
             catch (Exception webViewEx)
             {
-                Logger.Write("WebView2 preview unavailable: " + webViewEx.Message);
+                Logger.Write("WebView2 preview unavailable: " + webViewEx.ToString());
+                webViewErrorText = webViewEx.Message;
+                if (previewView != null) previewView.Dispose();
                 previewView = null;
+                previewReadyFlag = false;
                 if (project != null)
                     ShowExternalPreviewNote(Path.Combine(project.OutputDir, "_preview", "preview.html"));
             }
@@ -1215,8 +1234,11 @@ namespace CorridorCms
             }
             catch (Exception webViewEx)
             {
-                Logger.Write("WebView2 WYSIWYG unavailable: " + webViewEx.Message);
+                Logger.Write("WebView2 WYSIWYG unavailable: " + webViewEx.ToString());
+                webViewErrorText = webViewEx.Message;
+                if (wysiwygView != null) wysiwygView.Dispose();
                 wysiwygView = null;
+                wysiwygReadyFlag = false;
                 ShowWysiwygUnavailable();
             }
         }
