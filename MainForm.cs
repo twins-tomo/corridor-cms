@@ -272,7 +272,7 @@ namespace CorridorCms
             return editorTabs;
         }
 
-        private Panel BuildBlockEditor()
+        private Control BuildBlockEditor()
         {
             SplitContainer blockSplit = new SplitContainer
             {
